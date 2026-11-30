@@ -7,9 +7,9 @@ name = "people"
 version = "0.0.15"
 skeleton = "0.1.0"
 capability = "people"
+categories = ["Office", "ContactManagement"]
 summary = { en = "People, roles and contacts", de = "Menschen, Rollen und Kontakte" }
 description = { en = "Keep people as JSContact cards with roles, relations and groups; import and export vCard.", de = "Menschen als JSContact-Karten mit Rollen, Beziehungen und Gruppen führen; vCard importieren und exportieren." }
-categories = ["Office", "ContactManagement"]
 
 [contract]
 version = "0.1"
@@ -26,9 +26,23 @@ version = "0.0.3"
 name = "Profile"
 module = "person"
 
-# Main frontend: P-F1 (list). The schema allows ONE [frontend] block (fs-blueprint model.rs `frontend: Frontend`); the other three descriptions are in
-# forms/ and NOT yet named here: forms/P-F2-einzel.toml (people-detail), forms/P-F3-karten.toml (people-cards), forms/P-F4-kontakte.toml (people-contacts).
-[frontend]
-standard = "list"
+# Frontends: four forms descriptions in forms/ (one per frontend). `standard` is the frontend id (`fs:frontend-id`), read from the `id` of the forms file.
+[[frontend]]
+standard = "people-list"
 layout = "forms/P-F1-liste.toml"
+covers = "all"
+
+[[frontend]]
+standard = "people-detail"
+layout = "forms/P-F2-einzel.toml"
+covers = ["Person.name", "Person.emails", "Person.phones", "Person.addresses", "Person.organizations", "Person.titles", "Person.nicknames"]
+
+[[frontend]]
+standard = "people-cards"
+layout = "forms/P-F3-karten.toml"
+covers = ["Person.name", "Person.organizations", "Person.titles", "Person.emails", "Person.phones"]
+
+[[frontend]]
+standard = "people-contacts"
+layout = "forms/P-F4-kontakte.toml"
 covers = "all"
