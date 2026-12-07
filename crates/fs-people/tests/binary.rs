@@ -6,7 +6,7 @@ use std::process::{Command, Stdio};
 
 use fs_interfaces::people_capnp::people;
 use fs_rpc::{Problem, connect, read_uuid, write_uuid};
-use program::{start, terminate, wait_for};
+use program::{start, terminate, wait_ready};
 use serde_json::json;
 
 #[path = "common/program.rs"]
@@ -123,7 +123,7 @@ async fn people_survive_a_restart_and_a_second_start_is_refused() {
             let data = dir.path().join("data");
 
             let first = start(&socket, &data);
-            wait_for(&socket).await;
+            wait_ready(&socket).await;
 
             let mut second = start(&socket, &data);
             assert_eq!(second.0.wait().unwrap().code(), Some(1), "a second server");
@@ -136,7 +136,7 @@ async fn people_survive_a_restart_and_a_second_start_is_refused() {
             assert!(!socket.exists(), "the socket stayed behind");
 
             let again = start(&socket, &data);
-            wait_for(&socket).await;
+            wait_ready(&socket).await;
             check(&socket).await;
             terminate(again);
         })

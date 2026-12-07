@@ -33,7 +33,6 @@ pub fn start_with(socket: &Path, data: &Path, more: &[&str]) -> Server {
             .arg(data)
             .args(more)
             .stdout(Stdio::null())
-            .stderr(Stdio::null())
             .spawn()
             .unwrap(),
     )

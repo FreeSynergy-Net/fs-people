@@ -57,6 +57,7 @@ pub fn serve(
             "people shows no facet (got `--facet {facet}`)"
         )));
     }
+    prepare_data_dir(&data).map_err(|e| ServeError::Failed(e.to_string()))?;
     run_until_signal(&socket, || async move {
         // The watcher ends this process by SIGTERM, so it starts only here, where the stop signal is already registered
         // (`run_until_signal` registers it before it binds): a look that finds nobody early can no longer kill the
@@ -70,7 +71,6 @@ pub fn serve(
                 );
             });
         }
-        prepare_data_dir(&data)?;
         let store = TursoStore::open_with(
             data.join("objects.db"),
             OpenOptions::default().with_owner(owner),
