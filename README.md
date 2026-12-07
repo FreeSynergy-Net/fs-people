@@ -34,13 +34,13 @@ Latest tag: `v0.0.14`.
 
 ## Part of FreeSynergy
 
-People is the program that answers "who is this?" for all the others. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
+People is the program that answers "who is this?" for all the others. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
 
 
 ## For developers
 
 - Workspace crates: `fs-people-core` (the program core, no GUI), `fs-people-server` (the contract over a Unix socket), `fs-people-app` (the provisional window, on `fs-components`).
-- The contract is `people.capnp` in [fs-interfaces](https://github.com/FreeSynergy/fs-interfaces) (draft). People owns it.
+- The contract is `people.capnp` in [fs-interfaces](https://github.com/FreeSynergy-Net/fs-kernel-interfaces) (draft). People owns it.
 - Build and test: `cargo build --workspace` and `cargo test --workspace`. Try the core: `cargo run -p fs-people-core --example demo`.
 - Design, decisions and the full state table: [DESIGN.md](DESIGN.md).
 - Licence: MIT OR Apache-2.0.
