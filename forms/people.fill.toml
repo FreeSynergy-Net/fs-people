@@ -1,0 +1,96 @@
+# The people frontend: a FILL of the manager template of fs-forms (list of the people, the chosen one beside it, create, change, delete).
+# Pattern: Prototype - the template is copied at import and gets the words below; the menus, the empty state and the question before a
+# delete are the template's. Replaces the descriptions P-F1 (list), P-F2 (single person) and P-F4 (contacts).
+# One human is exactly one person; a record shown here is the profile (JSContact card, RFC 9553) of one person, never a second list.
+# Commands: those of the module `person` (catalog/commands.json). `me.create` is not here: the module makes "me" itself at its first start.
+schema = 4
+kind = "fill"
+uses = "manager@>=1.0, <2.0"
+id = "people-manager"
+extends = "net.freesynergy.People"
+
+[param]
+title = "people-manager-title"
+contract = "person@>=0.0.3, <0.1.0"
+type = "Profile"
+list-block = "grid"
+create-command = "person.profile.create"
+update-command = "person.update"
+delete-command = "person.delete"
+
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the fixed people of
+# `person-directory.sample`, the same on every run.
+[sample]
+anchor = { month = "2026-11", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.0.0"
+type = "Profile"
+fixed = "person-directory.sample"
+
+[[sample.set]]
+source = 2
+form = "single-record@^1.2.0"
+type = "Profile"
+fixed = "person-directory.sample"
+
+[[message]]
+elem = "message:people-manager-title/de"
+key = "people-manager-title"
+lang = "de"
+text = "FreeSynergy Personen"
+
+[[message]]
+elem = "message:people-manager-title/en"
+key = "people-manager-title"
+lang = "en"
+text = "FreeSynergy People"
+
+[[message]]
+elem = "message:manager-view-records/de"
+key = "manager-view-records"
+lang = "de"
+text = "Personen"
+
+[[message]]
+elem = "message:manager-view-records/en"
+key = "manager-view-records"
+lang = "en"
+text = "People"
+
+[[message]]
+elem = "message:manager-empty-title/de"
+key = "manager-empty-title"
+lang = "de"
+text = "Noch keine Personen"
+
+[[message]]
+elem = "message:manager-empty-title/en"
+key = "manager-empty-title"
+lang = "en"
+text = "No people yet"
+
+[[message]]
+elem = "message:manager-empty-text/de"
+key = "manager-empty-text"
+lang = "de"
+text = "Lege die erste Person an."
+
+[[message]]
+elem = "message:manager-empty-text/en"
+key = "manager-empty-text"
+lang = "en"
+text = "Add the first person."
+
+[[message]]
+elem = "message:field-state/de"
+key = "field-state"
+lang = "de"
+text = "Status"
+
+[[message]]
+elem = "message:field-state/en"
+key = "field-state"
+lang = "en"
+text = "State"

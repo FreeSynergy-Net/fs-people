@@ -1,5 +1,5 @@
 # Blueprint of fs-people (schema 2, ADR 0099 addendum 2026-11-18). Data-only package;
-# the person (RFC 9553 card, type Profile) is owned by the module person (fs-modules-person, tag v0.0.3); the forms descriptions lie in forms/.
+# the person (RFC 9553 card, type Profile) is owned by the module person (fs-modules-person, v0.4.0: the first tag with create, change and delete of a profile); the forms descriptions lie in forms/.
 schema = 2
 
 [program]
@@ -9,8 +9,8 @@ skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
 "fs:link" = "*=linked,process"
-summary = { en = "People, roles and contacts", de = "Menschen, Rollen und Kontakte" }
-description = { en = "Keep people as JSContact cards with roles, relations and groups; import and export vCard.", de = "Menschen als JSContact-Karten mit Rollen, Beziehungen und Gruppen führen; vCard importieren und exportieren." }
+summary = { en = "People", de = "Personen" }
+description = { en = "Keep the profiles of people as JSContact cards: list, show, add, change and delete.", de = "Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen." }
 
 [contract]
 version = "0.1"
@@ -20,33 +20,24 @@ provides = [{ contract = "people.persons", version = "0.1" }]
 [ci]
 release = "d4eb70c626d126e06057d2fd66dd697a3b1e840e"
 
-# Art 1: the module person (fs-modules-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.0.3.
+# Art 1: the module person (fs-modules-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.4.0.
 [[module]]
 name = "person"
 kind = "standard"
-version = "0.0.3"
+version = "0.4.0"
 
 [[type]]
 name = "Profile"
 module = "person"
 
-# Frontends: four forms descriptions in forms/ (one per frontend). `standard` is the frontend id (`fs:frontend-id`), read from the `id` of the forms file.
+# Frontends: forms descriptions in forms/. `standard` is the frontend id (`fs:frontend-id`), read from the `id` of the forms file.
+# The first one is the fill of the manager template (list, detail, create, change, delete); the cards show the same records as tiles.
 [[frontend]]
-standard = "people-list"
-layout = "forms/P-F1-liste.toml"
+standard = "people-manager"
+layout = "forms/people.fill.toml"
 covers = "all"
-
-[[frontend]]
-standard = "people-detail"
-layout = "forms/P-F2-einzel.toml"
-covers = ["Person.name", "Person.emails", "Person.phones", "Person.addresses", "Person.organizations", "Person.titles", "Person.nicknames"]
 
 [[frontend]]
 standard = "people-cards"
 layout = "forms/P-F3-karten.toml"
 covers = ["Person.name", "Person.organizations", "Person.titles", "Person.emails", "Person.phones"]
-
-[[frontend]]
-standard = "people-contacts"
-layout = "forms/P-F4-kontakte.toml"
-covers = "all"

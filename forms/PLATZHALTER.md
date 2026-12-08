@@ -2,8 +2,8 @@
 
 | What | Why | Next step |
 |---|---|---|
-| P-F2, P-F3 need the blocks `detail-page` and `tile-grid` in the host | drawn only with fs-components 4a923bbc or newer (C2 report) | host with that catalog |
-| P-F2..P-F4 are not named in `scaffold.toml` | the blueprint schema has ONE `[frontend]` block | extend fs-blueprint to a list of frontends |
-| Cards have no command (copy, mail, open) | `open` and `actions` of single-record and tiles are not served yet (card to C4) | module step |
-| Format 4 vs fs-tasks format 3; range lower bound 0.0.1 vs package 0.0.3 | descriptions copied unchanged | decide: keep format 4 or convert; raise bound to `>=0.0.3` |
+| `people.fill.toml` shows no list and no detail yet | the host does not draw the frame `split` of the template | fs-forms (MT-3) |
+| No search, no column sort | the module `person` has no search command; the template has no search yet | module `person`, then fs-forms (MT-5) |
+| The change dialog also asks for the id of the profile (read from the code, not seen in a window) | `person.update` does not declare that the record supplies `id` | module `person` |
+| `P-F3-karten.toml`: range `>=0.0.1`, no command | copied unchanged | decide: keep as cards or a `shower` fill |
 | Functions of the old code (vCard, groups, roles, proposals, sensitive mark) | code removed | see CHANGELOG 0.0.15 |
