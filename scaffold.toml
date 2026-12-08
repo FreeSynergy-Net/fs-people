@@ -259,7 +259,7 @@ standard = "https://www.w3.org/TR/activitystreams-vocabulary/#dfn-context"
 label = { en = "Group", de = "Gruppe" }
 
 # The main view is a forms description (written by task V-F).
-[frontend]
+[[frontend]]
 standard = "list"
 layout = "forms/list.toml"
 covers = "all"
