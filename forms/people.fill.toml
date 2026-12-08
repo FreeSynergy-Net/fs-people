@@ -2,7 +2,10 @@
 # Pattern: Prototype - the template is copied at import and gets the words below; the menus, the empty state and the question before a
 # delete are the template's. Replaces the descriptions P-F1 (list), P-F2 (single person) and P-F4 (contacts).
 # One human is exactly one person; a record shown here is the profile (JSContact card, RFC 9553) of one person, never a second list.
-# Commands: those of the module `person` (catalog/commands.json). `me.create` is not here: the module makes "me" itself at its first start.
+# Commands: those of the module `person` (catalog/commands.json). `person.update` and `person.delete` take the chosen record only (no
+# argument names it): the template offers them on a selection and on the page of the chosen person. The AI mark of an account is the
+# channel `mark` of the list and the page, filled by the module.
+# `me.create` is not here: the module makes "me" itself at its first start.
 schema = 4
 kind = "fill"
 uses = "manager@>=1.0, <2.0"
@@ -26,13 +29,13 @@ anchor = { month = "2026-11", zone = "Europe/Berlin" }
 
 [[sample.set]]
 source = 1
-form = "rows@^1.0.0"
+form = "rows@^1.1.0"
 type = "Profile"
 fixed = "person-directory.sample"
 
 [[sample.set]]
 source = 2
-form = "single-record@^1.2.0"
+form = "single-record@^1.3.0"
 type = "Profile"
 fixed = "person-directory.sample"
 

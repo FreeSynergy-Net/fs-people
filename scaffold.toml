@@ -15,7 +15,6 @@ description = { en = "Keep the profiles of people as JSContact cards: list, show
 [contract]
 version = "0.1"
 id = "0xf41de01e6495cb24"
-provides = [{ contract = "people.persons", version = "0.1" }]
 
 [ci]
 release = "d4eb70c626d126e06057d2fd66dd697a3b1e840e"
