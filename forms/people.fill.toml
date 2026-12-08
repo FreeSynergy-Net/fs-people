@@ -2,7 +2,7 @@
 # Pattern: Prototype - the template is copied at import and gets the words below; the menus, the empty state and the question before a
 # delete are the template's. Replaces the descriptions P-F1 (list), P-F2 (single person) and P-F4 (contacts).
 # One human is exactly one person; a record shown here is the profile (JSContact card, RFC 9553) of one person, never a second list.
-# Commands: those of the module `person` (catalog/commands.json). `person.update` and `person.delete` take the chosen record only (no
+# Commands: those of the module `person` (catalog/commands.json, contract_version 0.0.4 = module 0.5.0, the floor). `person.update` and `person.delete` take the chosen record only (no
 # argument names it): the template offers them on a selection and on the page of the chosen person. The AI mark of an account is the
 # channel `mark` of the list and the page, filled by the module.
 # `me.create` is not here: the module makes "me" itself at its first start.
@@ -14,7 +14,7 @@ extends = "net.freesynergy.People"
 
 [param]
 title = "people-manager-title"
-contract = "person@>=0.0.3, <0.1.0"
+contract = "person@>=0.0.4, <0.1.0"
 type = "Profile"
 list-block = "grid"
 list-columns = "phones"
@@ -87,14 +87,40 @@ key = "manager-empty-text"
 lang = "en"
 text = "Add the first person."
 
+# The words of the three commands in this program. Reason for replacing the module's words ("New contact"): this program is about people,
+# and its empty state asks for the first person. They also name the buttons when no module tells its own (sample data).
 [[message]]
-elem = "message:field-state/de"
-key = "field-state"
+elem = "message:person-profile-create/de"
+key = "person-profile-create"
 lang = "de"
-text = "Status"
+text = "Neue Person"
 
 [[message]]
-elem = "message:field-state/en"
-key = "field-state"
+elem = "message:person-profile-create/en"
+key = "person-profile-create"
 lang = "en"
-text = "State"
+text = "New person"
+
+[[message]]
+elem = "message:person-update/de"
+key = "person-update"
+lang = "de"
+text = "Bearbeiten"
+
+[[message]]
+elem = "message:person-update/en"
+key = "person-update"
+lang = "en"
+text = "Edit"
+
+[[message]]
+elem = "message:person-delete/de"
+key = "person-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:person-delete/en"
+key = "person-delete"
+lang = "en"
+text = "Delete"

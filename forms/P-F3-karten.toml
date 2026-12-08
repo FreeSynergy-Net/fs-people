@@ -59,6 +59,13 @@ at = "main"
 block = "tile-grid"
 source = 1
 
+[[page.place]]
+elem = "block:cards/empty"
+at = "empty"
+block = "empty-state"
+title = "people-empty-title"
+text = "people-empty-text"
+
 [[view]]
 elem = "view:cards"
 view = "cards"
@@ -109,3 +116,107 @@ elem = "message:view-cards/en"
 key = "view-cards"
 lang = "en"
 text = "Cards"
+
+# The empty state: "New profile" makes the first record (the module says `person.profile.create` through the `may` of the page; the button
+# shows only when it does). The line the person types names the profile; the words are the messages under the key of the command.
+[[action]]
+elem = "action:create"
+at = "block:cards/empty"
+trigger = "activate"
+source = 1
+command = "person.profile.create"
+
+[[message]]
+elem = "message:people-empty-title/de"
+key = "people-empty-title"
+lang = "de"
+text = "Noch keine Personen"
+
+[[message]]
+elem = "message:people-empty-title/en"
+key = "people-empty-title"
+lang = "en"
+text = "No people yet"
+
+[[message]]
+elem = "message:people-empty-text/de"
+key = "people-empty-text"
+lang = "de"
+text = "Lege das erste Profil an."
+
+[[message]]
+elem = "message:people-empty-text/en"
+key = "people-empty-text"
+lang = "en"
+text = "Create the first profile."
+
+[[message]]
+elem = "message:person-profile-create/de"
+key = "person-profile-create"
+lang = "de"
+text = "Neues Profil"
+
+[[message]]
+elem = "message:person-profile-create/en"
+key = "person-profile-create"
+lang = "en"
+text = "New profile"
+
+[[message]]
+elem = "message:person-profile-create-placeholder/de"
+key = "person-profile-create-placeholder"
+lang = "de"
+text = "Name"
+
+[[message]]
+elem = "message:person-profile-create-placeholder/en"
+key = "person-profile-create-placeholder"
+lang = "en"
+text = "Name"
+
+# The rows/tiles: menu "Edit"/"Delete" (the delete asks first) and `activate` = edit, only commands the module `person` declares.
+[[action]]
+elem = "action:menu-person-update"
+at = "block:cards/main"
+trigger = "menu"
+source = 1
+command = "person.update"
+
+[[action]]
+elem = "action:menu-person-delete"
+at = "block:cards/main"
+trigger = "menu"
+source = 1
+command = "person.delete"
+confirm = "confirm"
+
+[[action]]
+elem = "action:activate-person-update"
+at = "block:cards/main"
+trigger = "activate"
+source = 1
+command = "person.update"
+
+[[message]]
+elem = "message:person-update/de"
+key = "person-update"
+lang = "de"
+text = "Bearbeiten"
+
+[[message]]
+elem = "message:person-update/en"
+key = "person-update"
+lang = "en"
+text = "Edit"
+
+[[message]]
+elem = "message:person-delete/de"
+key = "person-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:person-delete/en"
+key = "person-delete"
+lang = "en"
+text = "Delete"
