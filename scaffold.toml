@@ -8,6 +8,7 @@ version = "0.0.15"
 skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
+"fs:link" = "*=linked,process"
 summary = { en = "People, roles and contacts", de = "Menschen, Rollen und Kontakte" }
 description = { en = "Keep people as JSContact cards with roles, relations and groups; import and export vCard.", de = "Menschen als JSContact-Karten mit Rollen, Beziehungen und Gruppen führen; vCard importieren und exportieren." }
 
@@ -15,6 +16,9 @@ description = { en = "Keep people as JSContact cards with roles, relations and g
 version = "0.1"
 id = "0xf41de01e6495cb24"
 provides = [{ contract = "people.persons", version = "0.1" }]
+
+[ci]
+release = "d4eb70c626d126e06057d2fd66dd697a3b1e840e"
 
 # Art 1: the module person (fs-modules-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.0.3.
 [[module]]

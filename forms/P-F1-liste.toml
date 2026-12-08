@@ -109,3 +109,15 @@ elem = "message:view-contacts/en"
 key = "view-contacts"
 lang = "en"
 text = "People"
+
+[[message]]
+elem = "message:field-state/de"
+key = "field-state"
+lang = "de"
+text = "Status"
+
+[[message]]
+elem = "message:field-state/en"
+key = "field-state"
+lang = "en"
+text = "State"
