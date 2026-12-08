@@ -7,6 +7,6 @@ of the same module `person` (type `Profile`, RFC 9553 card; one person = one rec
 | File | Frontend id | What |
 |---|---|---|
 | `people.fill.toml` | `people-manager` | fill of the template `manager` of fs-forms: list (`grid`), the chosen person (`detail-page`), add, change, delete |
-| `P-F3-karten.toml` | `people-cards` | `tile-grid`, tiles 1.1.0: one tile per person |
+| `P-F3-karten.toml` | `people-cards` | `tile-grid`, tiles 1.1.0: one tile per person. A view of the same records, not a frontend of its own (waits for view switching); byte-identical to fs-kernel-forms v0.4.0 `forms/people/` |
 
 A fill needs fs-forms with templates (expanded at import; the template owns menus, empty state and the delete question). Both files are layout format 4.

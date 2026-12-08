@@ -1,5 +1,5 @@
 # Blueprint of fs-people (schema 2, ADR 0099 addendum 2026-11-18). Data-only package;
-# the person (RFC 9553 card, type Profile) is owned by the module person (fs-modules-person, v0.4.0: the first tag with create, change and delete of a profile); the forms descriptions lie in forms/.
+# the person (RFC 9553 card, type Profile) is owned by the module person (repo fs-module-person); the forms descriptions lie in forms/.
 schema = 2
 
 [program]
@@ -9,6 +9,8 @@ skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
 "fs:link" = "*=linked,process"
+# Waits for a starter on fs-forms 0.4.x: fs-starter 0.0.16 is older and cannot draw this fill.
+starter_min = "0.0.17"
 summary = { en = "People", de = "Personen" }
 description = { en = "Keep the profiles of people as JSContact cards: list, show, add, change and delete.", de = "Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen." }
 
@@ -17,24 +19,27 @@ version = "0.1"
 id = "0xf41de01e6495cb24"
 
 [ci]
-release = "d4eb70c626d126e06057d2fd66dd697a3b1e840e"
+release = "5e9f6cf3db59d2fa5b7935977055baf25d60c63b"
 
-# Art 1: the module person (fs-modules-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.4.0.
+# Art 1: the module person (fs-module-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.5.0.
+# Floor 0.5.0 is a SECURITY floor: before it `person.update` without an id changed the profile that describes "me". Never lower it.
 [[module]]
 name = "person"
 kind = "standard"
-version = "0.4.0"
+version = "0.5.0"
 
 [[type]]
 name = "Profile"
 module = "person"
 
 # Frontends: forms descriptions in forms/. `standard` is the frontend id (`fs:frontend-id`), read from the `id` of the forms file.
-# The first one is the fill of the manager template (list, detail, create, change, delete); the cards show the same records as tiles.
+# The first one is the fill of the manager template (list, detail, create, change, delete); the cards show the same records as tiles (a view of the same records, not a frontend of its own: it goes into the first one when views can be switched).
+# `recommended`: the program package carries `Recommends:` this frontend package. The cards file is byte-identical to fs-kernel-forms v0.4.0 14c8d0a9, forms/people/.
 [[frontend]]
 standard = "people-manager"
 layout = "forms/people.fill.toml"
 covers = "all"
+recommended = true
 
 [[frontend]]
 standard = "people-cards"
