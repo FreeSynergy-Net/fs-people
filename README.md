@@ -3,11 +3,11 @@
 fs-people is a **data package**: it holds no program code. People are served by the module `person` (repo `fs-module-person`, owner of the
 JSContact card `Profile`, RFC 9553); the program is the description of how to show them.
 
-- `scaffold.toml` – the blueprint: program `people`, the module `person` (0.5.0 or newer: a security floor).
+- `scaffold.toml` – the blueprint: program `people`, the module `person` (0.6.1 or newer: keeps the 0.5.0 security floor).
 - `forms/` – the frontends as forms descriptions (the manager fill: list, detail, add, change, delete; and the same records as cards); see `forms/README.md`.
 
 The package is one noarch RPM `fs-people` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter >= 0.0.17`), the module
-`fs-module-person >= 0.5.0` and `freesynergy-filesystem`, and recommends the frontend `people-manager`.
+`fs-module-person >= 0.6.1` and `freesynergy-filesystem`, and recommends the frontend `people-manager`.
 
 **State:** 0.0.15 is not released yet. It waits for `fs-starter` 0.0.17.
 

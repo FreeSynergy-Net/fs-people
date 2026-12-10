@@ -19,14 +19,14 @@ version = "0.1"
 id = "0xf41de01e6495cb24"
 
 [ci]
-release = "e701f1c18eb55c68d5448cda6a2c41e3fbd703da"
+release = "87cf0b0168075e12fc3f75f90c9d0aca32e23024"
 
-# Art 1: the module person (fs-module-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.5.0.
-# Floor 0.5.0 is a SECURITY floor: before it `person.update` without an id changed the profile that describes "me". Never lower it.
+# Art 1: the module person (fs-module-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.6.1.
+# Floor 0.6.1 keeps the SECURITY floor of 0.5.0 (before it `person.update` without an id changed the profile that describes "me") and adds the saved-and-stale-save check (a save over a stale revision is a 409 conflict). Never lower it.
 [[module]]
 name = "person"
 kind = "standard"
-version = "0.5.0"
+version = "0.6.1"
 
 [[type]]
 name = "Profile"
