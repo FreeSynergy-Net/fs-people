@@ -6,6 +6,7 @@
 - Changes since the tag v0.0.15 (`git diff v0.0.15 origin/main` checked): the Windows caller `windows.yml` and the settings catalog entry, the layout file of the package, a checklist file, and CI/generated files regenerated at fs-tool-release `87cf0b0168075e12fc3f75f90c9d0aca32e23024`.
 - Checked against fs-kernel-forms git tag v0.7.0 (e01cc996c314192145cdfb80c7ead15e7f763729): the manager template, schema 4 and the cards file are unchanged since v0.4.0, so the cards file stays byte-identical.
 - SECURITY: requires the module `person` 0.6.1 or newer (`fs-module-person >= 0.6.1`; the floor 0.5.0 stays inside it). 0.6.1 is checked end to end: a save works, a save over a stale revision is a 409 conflict.
+- Requires `fs-starter >= 0.0.25` (was 0.0.17): the module `person` 0.6.1 needs the revision on every save, and only fs-starter 0.0.25 and newer sends it to a level-1 source.
 - Written with AI help (Claude).
 
 ## 0.0.15

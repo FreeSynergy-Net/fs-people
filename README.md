@@ -6,10 +6,10 @@ JSContact card `Profile`, RFC 9553); the program is the description of how to sh
 - `scaffold.toml` – the blueprint: program `people`, the module `person` (0.6.1 or newer: keeps the 0.5.0 security floor).
 - `forms/` – the frontends as forms descriptions (the manager fill: list, detail, add, change, delete; and the same records as cards); see `forms/README.md`.
 
-The package is one noarch RPM `fs-people` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter >= 0.0.17`), the module
+The package is one noarch RPM `fs-people` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter >= 0.0.25`), the module
 `fs-module-person >= 0.6.1` and `freesynergy-filesystem`, and recommends the frontend `people-manager`.
 
-**State:** 0.0.16 is not released yet (0.0.15 is tagged). It needs `fs-starter` 0.0.17 or newer.
+**State:** 0.0.16 is not released yet (0.0.15 is tagged). It needs `fs-starter` 0.0.25 or newer.
 
 ## What moved
 

@@ -9,7 +9,7 @@ skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
 # Waits for a starter on fs-forms 0.4.x or newer (checked against fs-kernel-forms v0.7.0, schema 4 unchanged): fs-starter 0.0.16 is older and cannot draw this fill.
-starter_min = "0.0.17"
+starter_min = "0.0.25"
 "fs:link" = "*=linked,process"
 summary = { en = "People", de = "Personen" }
 description = { en = "Keep the profiles of people as JSContact cards: list, show, add, change and delete.", de = "Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen." }
