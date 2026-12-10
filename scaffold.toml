@@ -8,7 +8,7 @@ version = "0.0.15"
 skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
-# Waits for a starter on fs-forms 0.4.x: fs-starter 0.0.16 is older and cannot draw this fill.
+# Waits for a starter on fs-forms 0.4.x or newer (checked against fs-kernel-forms v0.7.0, schema 4 unchanged): fs-starter 0.0.16 is older and cannot draw this fill.
 starter_min = "0.0.17"
 "fs:link" = "*=linked,process"
 summary = { en = "People", de = "Personen" }
@@ -19,7 +19,7 @@ version = "0.1"
 id = "0xf41de01e6495cb24"
 
 [ci]
-release = "5e9f6cf3db59d2fa5b7935977055baf25d60c63b"
+release = "e701f1c18eb55c68d5448cda6a2c41e3fbd703da"
 
 # Art 1: the module person (fs-module-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.5.0.
 # Floor 0.5.0 is a SECURITY floor: before it `person.update` without an id changed the profile that describes "me". Never lower it.
@@ -34,7 +34,7 @@ module = "person"
 
 # Frontends: forms descriptions in forms/. `standard` is the frontend id (`fs:frontend-id`), read from the `id` of the forms file.
 # The first one is the fill of the manager template (list, detail, create, change, delete); the cards show the same records as tiles (a view of the same records, not a frontend of its own: it goes into the first one when views can be switched).
-# `recommended`: the program package carries `Recommends:` this frontend package. The cards file is byte-identical to fs-kernel-forms v0.4.0 14c8d0a9, forms/people/.
+# `recommended`: the program package carries `Recommends:` this frontend package. The cards file is byte-identical to fs-kernel-forms v0.7.0 e01cc996, forms/people/ (unchanged since v0.4.0; the manager template and schema 4 too).
 [[frontend]]
 standard = "people-manager"
 layout = "forms/people.fill.toml"
