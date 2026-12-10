@@ -10,7 +10,8 @@
 - SECURITY: requires the module `person` 0.5.0 or newer (`fs-module-person >= 0.5.0`). Before it, a change without an id could overwrite your own profile.
 - Requires `fs-starter >= 0.0.17` (a host on fs-forms 0.4).
 - No data migration: data of 0.0.14 is not taken over.
-- The package carries the command `fs-people` and a desktop entry; CI and generated files at fs-tool-release `5e9f6cf3db59d2fa5b7935977055baf25d60c63b`.
+- The package carries the command `fs-people` and a desktop entry; CI and generated files at fs-tool-release `e701f1c18eb55c68d5448cda6a2c41e3fbd703da`.
+- Checked against fs-kernel-forms v0.7.0 (e01cc996): the manager template, schema 4 and the cards file are unchanged since v0.4.0, so the cards file stays byte-identical. Generated files regenerated with the fs-blueprint of the new pin (layout file `[layout]` format 2).
 - Written with AI help (Claude).
 
 ## 0.0.14
