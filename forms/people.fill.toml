@@ -7,8 +7,9 @@
 # channel `mark` of the list and the page, filled by the module.
 # `me.create` is not here yet: the module makes "me" by that command (first act of the person), never at its start. The list is the list of
 # PROFILES, so the anchor "me" shows nothing until a profile exists; the empty state therefore asks for "your profile" and runs
-# `person.profile.create` (name required). AI actors (`person.ai.create`), `me.create` and `[form-by-kind."person.update"]` wait for
-# the kernel: see CHECKLIST.md (fill `insert` ops do not act yet; the by-kind key is not in a released fs-forms).
+# `person.profile.create` (name required). "New AI actor" (`person.ai.create`) is added by two `insert` ops at the end of this file (fill
+# `insert` op: fs-kernel-forms main 0a5eb44f, not in a released fs-forms yet). `me.create` and `[form-by-kind."person.update"]` still wait
+# for the kernel: see CHECKLIST.md (the by-kind key is not in a released fs-forms).
 schema = 4
 kind = "fill"
 uses = "manager@>=1.0, <2.0"
@@ -127,3 +128,42 @@ elem = "message:person-delete/en"
 key = "person-delete"
 lang = "en"
 text = "Delete"
+
+# The words of the AI actor entry (menu line and toolbar button).
+[[message]]
+elem = "message:people-menu-new-ai/de"
+key = "people-menu-new-ai"
+lang = "de"
+text = "Neuer KI-Akteur"
+
+[[message]]
+elem = "message:people-menu-new-ai/en"
+key = "people-menu-new-ai"
+lang = "en"
+text = "New AI actor"
+
+# "New AI actor": one menu line after "New person" and one toolbar button after it, both on the list source (1) and both run the
+# command of the module `person` that makes an AI account. Needs the fill `insert` op (fs-kernel-forms >= 0.9.0) and person >= 0.7.0.
+[[op]]
+op = "insert"
+kind = "menu"
+new = "menu:edit.create-ai"
+anchor = "menu:edit.create"
+position = "after"
+[op.with]
+kind = "command"
+source = 1
+command = "person.ai.create"
+label = "people-menu-new-ai"
+
+[[op]]
+op = "insert"
+kind = "action"
+new = "action:toolbar.create-ai"
+anchor = "action:toolbar.create"
+position = "after"
+[op.with]
+at = "block:records/toolbar"
+trigger = "menu"
+source = 1
+command = "person.ai.create"

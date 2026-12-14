@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### English
+- Frontend `people-manager`: menu line and toolbar button "New AI actor" (command `person.ai.create`), added by fill `insert` ops; not releasable before forms 0.9.0 and module person 0.7.0.
+
 ## 0.0.16
 
 ### English
