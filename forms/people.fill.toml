@@ -5,7 +5,10 @@
 # Commands: those of the module `person` (catalog/commands.json, contract_version 0.0.4 = module 0.5.0, the floor). `person.update` and `person.delete` take the chosen record only (no
 # argument names it): the template offers them on a selection and on the page of the chosen person. The AI mark of an account is the
 # channel `mark` of the list and the page, filled by the module.
-# `me.create` is not here: the module makes "me" itself at its first start.
+# `me.create` is not here yet: the module makes "me" by that command (first act of the person), never at its start. The list is the list of
+# PROFILES, so the anchor "me" shows nothing until a profile exists; the empty state therefore asks for "your profile" and runs
+# `person.profile.create` (name required). AI actors (`person.ai.create`), `me.create` and `[form-by-kind."person.update"]` wait for
+# the kernel: see CHECKLIST.md (fill `insert` ops do not act yet; the by-kind key is not in a released fs-forms).
 schema = 4
 kind = "fill"
 uses = "manager@>=1.0, <2.0"
@@ -67,25 +70,25 @@ text = "People"
 elem = "message:manager-empty-title/de"
 key = "manager-empty-title"
 lang = "de"
-text = "Noch keine Personen"
+text = "Noch kein Profil"
 
 [[message]]
 elem = "message:manager-empty-title/en"
 key = "manager-empty-title"
 lang = "en"
-text = "No people yet"
+text = "No profile yet"
 
 [[message]]
 elem = "message:manager-empty-text/de"
 key = "manager-empty-text"
 lang = "de"
-text = "Lege die erste Person an."
+text = "Lege dein Profil an: dein Name genügt."
 
 [[message]]
 elem = "message:manager-empty-text/en"
 key = "manager-empty-text"
 lang = "en"
-text = "Add the first person."
+text = "Create your profile: your name is enough."
 
 # The words of the three commands in this program. Reason for replacing the module's words ("New contact"): this program is about people,
 # and its empty state asks for the first person. They also name the buttons when no module tells its own (sample data).
