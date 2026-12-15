@@ -5,7 +5,7 @@
 # Commands: those of the module `person` (catalog/commands.json, contract_version 0.0.4 = module 0.5.0, the floor). `person.update` and `person.delete` take the chosen record only (no
 # argument names it): the template offers them on a selection and on the page of the chosen person. The AI mark of an account is the
 # channel `mark` of the list and the page, filled by the module.
-# `me.create` is not here: the module makes "me" itself at its first start.
+# `me.create` is not here: the module does NOT make "me" at its first start. It stays up and answers "waiting for me" until the person's first act, the form "This is you" (`me.create`, human only); only after that does this fill show real people.
 schema = 4
 kind = "fill"
 uses = "manager@>=1.0, <2.0"
