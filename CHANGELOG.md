@@ -4,7 +4,7 @@
 
 ### English
 - Working version, only lightly tested, may change.
-- Requires the module `person` 0.7.2 or newer (`fs-module-person >= 0.7.2`): 0.7.2 is the first served package of the person 0.7 line this program runs against (RPM and MSI; the 0.7.0 and 0.7.1 release runs failed at the package step, 0.7.2 has no code change). The security floor stays the one of 0.5.0 and 0.6.1. Pin only.
+- SECURITY: requires the module `person` 0.7.2 or newer (`fs-module-person >= 0.7.2`), the first served package of the 0.7 line (0.7.0 and 0.7.1 were never packaged); it brings the AI-read guard on names: a run without the names key is refused on get and find. Pin only, no code change in this program.
 - Fixed a wrong statement in `forms/people.fill.toml` and the README: the module does not make "me" at its first start. It answers "waiting for me" until the person's first act, the form "This is you" (`person.cmd.me-create`); this program shows real people only after that. The README now says how the first person is made.
 - Not yet checked: the module and this program run together (the first-start form drawn by the people frontend is an open card of the module).
 - Written with AI help (Claude).
