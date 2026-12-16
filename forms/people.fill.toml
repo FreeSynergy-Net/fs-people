@@ -2,7 +2,7 @@
 # Pattern: Prototype - the template is copied at import and gets the words below; the menus, the empty state and the question before a
 # delete are the template's. Replaces the descriptions P-F1 (list), P-F2 (single person) and P-F4 (contacts).
 # One human is exactly one person; a record shown here is the profile (JSContact card, RFC 9553) of one person, never a second list.
-# Commands: those of the module `person` (catalog/commands.json, contract_version 0.0.4 = module 0.5.0, the floor). `person.update` and `person.delete` take the chosen record only (no
+# Commands: those of the module `person` (catalog/commands.json, contract_version 0.0.4 = module 0.5.0, the first floor; the floor now is 0.7.2). `person.update` and `person.delete` take the chosen record only (no
 # argument names it): the template offers them on a selection and on the page of the chosen person. The AI mark of an account is the
 # channel `mark` of the list and the page, filled by the module.
 # `me.create` is not here: the module does NOT make "me" at its first start. It stays up and answers "waiting for me" until the person's first act, the form "This is you" (`me.create`, human only); only after that does this fill show real people.

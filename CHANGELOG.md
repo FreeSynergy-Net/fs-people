@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.18
+
+### English
+- Working version, only lightly tested, may change.
+- Requires `fs-starter >= 0.7.0` (was 0.0.25). The module floor stays `fs-module-person >= 0.7.2`. Pin only, no code change in this program.
+- Checked: `fs-blueprint fmt --check` is clean; `fs-blueprint check --drift --offline` (local build) reports only the known drift of `.github/workflows/windows.yml` (kept as on main, not rewritten here), all other generated files match. Not checked: the module and this program running together with the 0.7.0 starter.
+- Written with AI help (Claude).
+
 ## 0.0.17
 
 ### English
