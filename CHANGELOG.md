@@ -5,7 +5,7 @@
 ### English
 - Working version, only lightly tested, may change.
 - Requires `fs-starter >= 0.8.0` (was 0.7.0): the 0.8.0 starter runs a window against the real unpacked modules (`--only-modules DIR`), so this program can be tried with the real module `person`. The module floor stays `fs-module-person >= 0.7.2`. Pin only, no code change in this program.
-- Checked: `fs-blueprint fmt --check` is clean; generated files regenerated with the current fs-blueprint (`windows.yml` kept as on main). Not checked here: the module and this program running together with the 0.8.0 starter (next step, with the real module).
+- Checked: `fs-blueprint fmt --check` is clean; generated files regenerated with the current fs-blueprint (`windows.yml` kept as on main). Checked with the real module: the 0.8.0 starter `--only-modules` window opens and reads against the real person 0.7.2 (empty state, own data dir). Not proven: create, change and delete (they need the human first-person step at a terminal).
 - Written with AI help (Claude).
 
 ## 0.0.18
