@@ -6,10 +6,10 @@ JSContact card `Profile`, RFC 9553); the program is the description of how to sh
 - `scaffold.toml` – the blueprint: program `people`, the module `person` (0.7.2 or newer: the first served package of the 0.7 line, with the AI-read guard on names).
 - `forms/` – the frontends as forms descriptions (the manager fill: list, detail, add, change, delete; and the same records as cards); see `forms/README.md`.
 
-The package is one noarch RPM `fs-people` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter >= 0.7.0`), the module
+The package is one noarch RPM `fs-people` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter >= 0.8.0`), the module
 `fs-module-person >= 0.7.2` and `freesynergy-filesystem`, and recommends the frontend `people-manager`.
 
-**State:** 0.0.18 is a working version, only lightly tested, may change (0.0.17 is the last tag). It needs `fs-starter` 0.7.0 or newer.
+**State:** 0.0.19 is a working version, only lightly tested, may change (0.0.18 is the last tag; 0.0.16 and 0.0.17 were never tagged). It needs `fs-starter` 0.8.0 or newer.
 
 **The first person:** the module `person` does not make "me" (the person of this installation) at its first start. It stays up and answers "waiting for me"
 until your first act: the form "This is you" (the command `person.cmd.me-create`, human only; the module's own words for it are "Set up this installation").

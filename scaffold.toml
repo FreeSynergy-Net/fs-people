@@ -4,12 +4,12 @@ schema = 2
 
 [program]
 name = "people"
-version = "0.0.18"
+version = "0.0.19"
 skeleton = "0.1.0"
 capability = "people"
 categories = ["Office", "ContactManagement"]
-# Waits for fs-starter 0.7.0 or newer (the starter of the 0.7 line, fs-kernel-forms v0.7.0, schema 4 unchanged): older starters are not checked with this package.
-starter_min = "0.7.0"
+# Waits for fs-starter 0.8.0 or newer (the starter whose `--only-modules DIR` runs a window against the real unpacked modules; fs-kernel-forms v0.7.0 schema 4 unchanged): older starters are not checked with this package.
+starter_min = "0.8.0"
 "fs:link" = "*=linked,process"
 summary = { en = "People", de = "Personen" }
 description = { en = "Keep the profiles of people as JSContact cards: list, show, add, change and delete.", de = "Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen." }
