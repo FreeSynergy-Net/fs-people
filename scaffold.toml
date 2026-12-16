@@ -19,7 +19,7 @@ version = "0.1"
 id = "0xf41de01e6495cb24"
 
 [ci]
-release = "d218552ddccb10c3c339e33181c8df379cd1fe86"
+release = "d2a5b2da4ef1407f50a69c8b9d01cd9822c24640"
 
 # Art 1: the module person (fs-module-person) owns the type Profile (JSContact card, RFC 9553). The RPM requires fs-module-person >= 0.7.2.
 # Floor 0.7.2 keeps the SECURITY floor of 0.5.0 (before it `person.update` without an id changed the profile that describes "me"), keeps the stale-save check of 0.6.1 (a save over a stale revision is a 409 conflict) and adds the AI-read guard on names. Never lower it.
