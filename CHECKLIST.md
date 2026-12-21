@@ -9,3 +9,102 @@ These are the open items for this repo, moved here from the central checklist on
 - [ ] 08.12. delete the leftover branch unreviewed/people-release 85a3d4e (wrong commit identity, replaced by -r2; the force push was refused)
 - [ ] 08.12. (Opus review 9e10924) CHANGELOG 0.0.15 "An AI account is marked in the list where the module marks it": add that module person 0.5.0 marks none yet (accounts unknown to it; PLATZHALTER.md says so) - honest text, not blocking
 - [ ] 09.12. 0.0.15: the docs step of the release flow was not run
+- [ ] 21.12. Actor planning profile with multiplier, set only by the person or the owner group · a human multiplier is set only by that person, never by a manager or group rule; AI and machine multipliers are set by their owner group
+- [ ] 21.12. Actor port before V1 · Under OsUserIsPerson a bot with the same user id counts as a person, so bot rules do not apply in production
+- [ ] 21.12. AI insert held until floors are raised · the AI insert is held until the forms 0.9.0 and person 0.7.0 floors land in the same range
+- [ ] 21.12. AI marking in release notes · The 0.0.15 changelog says an AI account is marked in the list; the person module 0.5.0 marks none yet; make the text honest
+- [ ] 21.12. AI settings in people frontend · People frontend has no AI settings form or create command yet; the mark channel for tiles is missing in components
+- [ ] 21.12. Always a "me" workflow · When no profile describes me, a workflow asks: new profile or pick an existing one the person may use; the anchor person is never deleted (step six and rule W1)
+- [ ] 21.12. Avatar linked to the profile · The built figure is a model on the person profile and renders the profile picture, and the reverse
+- [ ] 21.12. Cards from old branches · error branch (B1–B8) checked against the person module before archive; people delta and person-directory probe; sample data goes to person test data; packaging icon goes to the catalog
+- [ ] 21.12. Check open questions: does the GitHub redirect after a repo rename hold for cargo git dependencies (also a double redirect); does a data package build a deb; how often is v0.0.14 installed; content of B1 to B8 from l1 · Facts to verify before the rename.
+- [ ] 21.12. Compare-and-set (expect) for person actions returns 501 · person.update and related writes do not return a revision header for edit, so expect is refused; needs the write path to return it
+- [ ] 21.12. Contact-app reference dossier and pictures for people · Reference for people and groups is a contact app: its menus, views and states still need a dossier in the same pattern as the first dossier, a picture list, and a theme; the contact group maps to the distribution-list frontend; file list and licence header check per file are open.
+- [ ] 21.12. Contacts cut: extension trait reason wrong · The reason given for an extension trait is wrong: with the marks in the library, inherent methods work; the extension trait only where the methods stay in the person module; the text needs correcting
+- [ ] 21.12. Contacts cut: step order five and six swapped · Step six says cut the history before renaming, but it is listed after the rename; the tasks testdata crate is excluded from the workspace so the pin does not break a build
+- [ ] 21.12. Contacts function list from old branches · Five old branches change only the program app and carry a complete list of functions for editing entries, birthdays with place, roles, sensitive categories and main views; the list should become a card for the forms work
+- [ ] 21.12. Contacts program person scaffold.toml wrong · fs-people/scaffold.toml says the person belongs to the program without module, but fs-module-person v0.2.1 exists; when fs-contacts is rebuilt, add the person module; two exceptions move with the code into the module
+- [ ] 21.12. Contacts small corrections · Line references in the cut are off by one, the release also ships tar and Arch packages, and the license note on the calendar card needs precise wording
+- [ ] 21.12. Contacts wave: check the l1 kernel bugs B1 to B8 (only commit titles read so far) and the lossless tests against the person module · Part of the contacts cut.
+- [ ] 21.12. Container check red for people · four red checks: form-unknown for me@1.0 and a 404 scope error; expected to disappear with the pin-18 rebuild, not yet rechecked
+- [ ] 21.12. Copies of person core in module · The person module holds copies of code from the core repository, so after data-only the copy becomes the only source
+- [ ] 21.12. Count of persons is O(n) · The total needs an index because the store cannot filter by kind
+- [ ] 21.12. Create must not be offered while there is no "me" · While there is no "me", creating must not be offered (field state, or may=no with a readable text); today it is refused after typing
+- [ ] 21.12. Create offers the deprecated describes field · person.profile.create still offers the deprecated describes field, which version 0.8.0 refuses for every value; drop it from the dialog
+- [ ] 21.12. Data-only needs person module from 0.0.3 · The data-only program needs the person module of at least 0.0.3 at run time as a package; this is a release package, not a registry crate
+- [ ] 21.12. Decision needed: leave or revert people-data-only-r3 now on main (decision needed)
+- [ ] 21.12. Delete card, validate and format copies from fs-people after the library gap is filled · Sensitive marks and vendor code (ADR 0029) only exist here; the people view in the host is needed first
+- [ ] 21.12. Delete the copy of the person directory trait in fs-people (P-1)
+- [ ] 21.12. Delete with undo · Delete keeps the old revision as a tombstone; the toast offers undo through the shared undo command for a grace period in a settings value (default 10 seconds); the offer ends with the toast and no module state changes by a timer
+- [ ] 21.12. Describe organisations by their group identifier · The person service's describes field gives a group identifier for kind org; today only the me anchor works
+- [ ] 21.12. Docs step of release flow · The docs step of the 0.0.15 release flow was not run
+- [ ] 21.12. Draw regression in people app test · The people app test fails because the first draw of an app instance differs (antialiasing, placeholder text) due to the UI library 3.2; decision: the test discards the first draw with a comment; find the cause upstream and write an issue draft
+- [ ] 21.12. Excerpt field for birthday and photo in the directory · Decision v1.x or v2 pending, folder not locked (decision needed)
+- [ ] 21.12. Excerpt holds only one value per field · Several mails or phones are only reachable through the sample card
+- [ ] 21.12. External account attached only when the person proves it · a Telegram id or other outside account joins a person only if that person proves it themselves (start code at the bot); never by name or phone number
+- [ ] 21.12. Finish fs-people with zero own code · The program repository holds only descriptions, manifest, texts, icon names and sample data; missing code moves into modules
+- [ ] 21.12. Five program packages do not pull the catalog and packages modules · a plain install of the five programs does not install the catalog or packages modules, so check-system does not see them
+- [ ] 21.12. Identity by identifiers, linking only by consent · an imported actor is matched to a profile by identifier and linked only after the person agrees; matching uses the person lookup that returns profiles
+- [ ] 21.12. Installer window user-interface defects · Defects seen in the installer window are carded; to be fixed
+- [ ] 21.12. Launcher check and kind check in the run-8 proof were partly open · people list kind (see the people line above) and the me form title remain open
+- [ ] 21.12. Linux update path from the people program to the contacts program: the v0.0.14 packages are pre-releases; the RPM spec lacks Obsoletes; no alias in the packages program; Arch replaces entry; Windows: MSI upgrade code issue so the new MSI does not replace the old one · Needed before the rename is released.
+- [ ] 21.12. Local owner comes from a people "me" entry (stage 3 decision) · Decided 24.11. (9f): the owner comes from the people module (one me entry), via a LocalOwner interface; the identifier is stable, a Kanidm account is attached later; no fallback, writing fails loudly; no migration from v4 to v5; the step S3-0 first checks that people exists as a service, and stops if not
+- [ ] 21.12. Me-entry work in the people module (S3-pre) · Create the me entry with LocalOwner and urn:uuid only in the people module, not in a program repo; step 0 settle where it lives, step 1 maybe copy into fs-modules-people, step 2 build
+- [ ] 21.12. Move matching and links into the person module · Link instead of merge: move the library from fs-people into the person module (fs-modules-person)
+- [ ] 21.12. New contacts program repo, not a rename of fs-people · the new program repo is created; fs-people stays until it is replaced; no new fs-people repo while old URLs exist
+- [ ] 21.12. No tag until the data-only replacement works and has a real review; the old code stays until then · open
+- [ ] 21.12. Old repository URL and new repository name · The old organisation URL still resolves by redirect; a new repository named after the old one must not be created while old URLs exist
+- [ ] 21.12. Pairwise identities for groups not built · Pairwise identities are recommended for a group to see only an ID until a profile is shared; not found built
+- [ ] 21.12. People conversion after tasks
+- [ ] 21.12. People form-by-kind section · The people fill file needs a [form-by-kind] section for person.update naming the AI settings form
+- [ ] 21.12. People list AI-kind column needs components 0.7.2 · the AI kind column needs components 0.7.2 pinned
+- [ ] 21.12. People list rows carry no kind field · the human or AI marker is stored on the Person object, and the rows form has no kind; a form-by-kind frontend cannot read it today; a real wire row could not be quoted (decision needed)
+- [ ] 21.12. People manager and cards are two frontends of one list (bug) · List and tile views of the same records are split into two frontends
+- [ ] 21.12. People module and program: no tag · fs-people main has no tag because basis only skimmed, person.update and forms release missing
+- [ ] 21.12. People module contacts workbench shows the mark not drawn · the contacts view does not show the sensitive mark and the AI account is not marked on cards
+- [ ] 21.12. People program blocker: generator refuses it · Branch people-data-only-r2 (8c04d1f) needs the program link line, the release CI line and catalog/settings.toml; until then the generator refuses it and the bundle was made from a local copy with those three lines added; regenerate afterwards
+- [ ] 21.12. People program: drop provides people.persons and align sample with fill · Nothing serves provides people.persons; the sample shows Persons where the fill lists Profiles; README source line of calendars samples (K2)
+- [ ] 21.12. People save and stale save in run 4 · People save and stale save failed in channel run 4; rerun needed in run 5
+- [ ] 21.12. Person changelog wording for pin wave 16 · The wording "one fs-components rev" is wrong because fs-components is not in the graph; fix at the next person commit
+- [ ] 21.12. Person commands for create, update and delete · person.profile.create, person.update and person.delete are needed for the empty-state new-person action
+- [ ] 21.12. Person create, change and delete not proven · the me-create step must be run by a person at a terminal; the check was not done
+- [ ] 21.12. Person CRUD bundle r2 (may, record, file size, lost update) · Person change of 27.11 failed review and round 2 runs; checks may, records, file size and lost updates (started)
+- [ ] 21.12. Person descriptions in the starter need pin 15 before the people package tag · The starter still has the old people descriptions; pin-15 must land before the people package is tagged
+- [ ] 21.12. Person lookup returns profiles, not persons · the directory answers profile references with a display excerpt; no anchor leaves the person module; lands on the next contract line before its tag
+- [ ] 21.12. Person module needs get, list and search · only create, update and delete exist today
+- [ ] 21.12. Person module tag v0.6.0 missing on origin · Only v0.5.0 is on origin; floors stay at person 0.5.0 and group 0.2.1 until the module tags a new version
+- [ ] 21.12. Person README: old sentence "version 0.0.1 is the first shipped module" removed (EN and DE) · Stale README sentence to remove.
+- [ ] 21.12. Person README: Windows sentence stays until the MSI is ready · Stays until the MSI exists.
+- [ ] 21.12. Person scene form and sample data (TS-3) · Adds the scene form version 1.0.0 for the person kind plus sample data, as part of the tree work
+- [ ] 21.12. Person service: four review points PP-1…PP-4 · Installed service wins over the developer build; Windows search has no test; fs-trusted-path rev must be a published version; no restart end to end.
+- [ ] 21.12. person.update without a chosen record falls back to "me"; must be refused (security) · bug · open
+- [ ] 21.12. PersonFacts::is_supervised for supervised accounts · fs-people must provide PersonFacts::is_supervised (new in the group contract); an unknown status means not an operator, the adapter returns Ok(None) and never false
+- [ ] 21.12. Profile forms: tree list, drag popover, right-click entries, merge and split dialogs · three gestures on one set of commands; undo offer after merge
+- [ ] 21.12. Profile kind filter in the people program · per-person view setting that hides profile kinds and sources, with facet counts and search that ignores the filter; hide is never delete and never a right
+- [ ] 21.12. Program rename question 3 decided: the program fs-people becomes fs-contacts; the module stays fs-module-person · Rename in the name wave after the release with the ADR 0087 amendment. (decision needed)
+- [ ] 21.12. Protected "sensitive" marking per profile for foreign readers · Sensitive marking must be set per profile for readers from outside
+- [ ] 21.12. Query: are two principals the same human · needed for second-person confirmation; if it does not exist, cut it
+- [ ] 21.12. Read rights and privacy for actor multipliers · no ranking, comparison or export of persons' multipliers; a full review is needed before V1
+- [ ] 21.12. Remaining branches count · The remaining branches are nineteen, not seventeen; two more branches (a provides fix and a release pin) are outdated and must be listed with reasons
+- [ ] 21.12. Remove the duplicate fs-jscontact copy · a copy of the library in fs-people must be deleted after the library move
+- [ ] 21.12. Remove the program's own copies of contact types · fs-people holds its own copies of contact types, against the rule that programs contain no code; the types move into a module or lib
+- [ ] 21.12. Retention rule as data before persons ship · The purge and retention rule must exist as data before the delete ships for persons, and the delete text states when the data is removed
+- [ ] 21.12. Risk: data-only program can do less for a while · roles, duplicate matching, vCard import and export release come back later; the person module v0.0.3 cannot do them yet (decision needed)
+- [ ] 21.12. Sample card should be a real JSContact card · Instead of ExcerptValue; sample data must not mirror the code
+- [ ] 21.12. Sample data behind a Cargo feature · The person directory's sample data must not be in the production binary
+- [ ] 21.12. Scaffold description must be shortened honestly before data only · the description promises vCard import and export and roles that the person module cannot do yet
+- [ ] 21.12. Second device of the same human takes over the me entry · Today the me entry is created automatically only while the store is empty; a second device gets a second urn:uuid and owner forever; the draft must say how a device takes over an existing me (identifiers of one person count as one owner); the name stays empty until set; a visible line at creation (decision needed)
+- [ ] 21.12. Security high: people server takes the acting person from the startup argument --actor · Must come only from the fs-rpc peer; test "argument wins" must turn red; plus the three tests from ADR 0104 E6 (export, no foreign row, delete)
+- [ ] 21.12. Seven old branches from November need classifying · branches of 8–11 November with their own commits; classify as finished, card or outdated; delete nothing
+- [ ] 21.12. Silent discards with .ok() in fake/fixture.rs line 51, conformance/run.rs line 48 and fixture_rules.rs line 121: rejected values must be reported, never dropped silently; done together with the people adaptation in K-5
+- [ ] 21.12. Stale window does not refresh after another window saved, and the dialog shows the raw code form-source-conflict · window A keeps the old list and the raw code is shown to the person instead of a text
+- [ ] 21.12. Suggestions "maybe the same person" · Suggestions with yes, no, for all, remember; part of block 7
+- [ ] 21.12. Tests for person before V1 · Mutation tests on rules and lists, Windows rights tests (today Unix only), a multi-process race test on birth
+- [ ] 21.12. The "me" person does not appear in the people list · the list says "no persons yet" while "me" exists, because "me" is a Person record and not a profile row
+- [ ] 21.12. The emitter writes crates/fs-person-service/data/commands.json itself · Later; the emitter should write the commands file.
+- [ ] 21.12. Two card types during library switch · During the switch to the new library, every consumer of the person crate must move in the same step, otherwise two card types are in the graph
+- [ ] 21.12. Undo of the profile that described me · Restores the profile without the me mark; the window then asks who you are; the anchor is never deleted
+- [ ] 21.12. Undo targets only its own step · An undo offered after a delete refuses or disappears if anything was written after it; it never undoes another change; test required
+- [ ] 21.12. Use fs-module-person for every program · One person module serves all programs; the people program must not own person records, and no second person record is created for a contact
+- [ ] 21.12. Windows installer for the new program is a new product · the upgrade code is derived from kind and name, so a later installer for the old program would never replace it
+- [ ] 21.12. Windows never built for the contacts program · the release file sets no Windows target and the last release has no Windows asset; the always-on Windows rule requires a Windows build
