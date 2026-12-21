@@ -12,7 +12,7 @@ categories = ["Office", "ContactManagement"]
 starter_min = "0.8.0"
 "fs:link" = "*=linked,process"
 summary = { en = "People", de = "Personen" }
-description = { en = "Keep the profiles of people as JSContact cards: list, show, add, change and delete.", de = "Die Profile von Personen als JSContact-Karten führen: auflisten, ansehen, anlegen, ändern und löschen." }
+description = { en = "Keep the people you know as contact cards: list them, open one, add a person, change a card or delete it. The same people can also be shown as cards. Real people appear only after you have set up \"me\" once with the form \"This is you\". VCard import and export, search and groups are not available in it.", de = "Führe die Personen, die du kennst, als Kontaktkarten: auflisten, eine öffnen, eine Person anlegen, eine Karte ändern oder löschen. Dieselben Personen lassen sich auch als Kacheln zeigen. Echte Personen erscheinen erst, nachdem du einmal dich selbst über das Formular „Das bist du“ eingerichtet hast. VCard-Import und -Export, Suche und Gruppen gibt es darin noch nicht." }
 
 [contract]
 version = "0.1"
