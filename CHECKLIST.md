@@ -108,3 +108,19 @@ These are the open items for this repo, moved here from the central checklist on
 - [ ] 21.12. Use fs-module-person for every program · One person module serves all programs; the people program must not own person records, and no second person record is created for a contact
 - [ ] 21.12. Windows installer for the new program is a new product · the upgrade code is derived from kind and name, so a later installer for the old program would never replace it
 - [ ] 21.12. Windows never built for the contacts program · the release file sets no Windows target and the last release has no Windows asset; the always-on Windows rule requires a Windows build
+- [ ] 21.12. Person commands file version mismatch · The person commands.json is version 0.0.3 but the tag is v0.1.0.
+- [ ] 21.12. Land the data-only people branch · Honestly trim the scaffold file first (it still promises vCard import and roles); needs the person module RPM 0.0.3, not the registry; waits for a decision.
+- [ ] 21.12. Decide: person and group channels in the person module or an own groups module · Person and group channels (list, profile, membership) go either into the person module or into an own groups module; check against main (only the me anchor exists). (decision needed)
+- [ ] 21.12. Deleting a template notifies programs · Currently assumed to be fine; to be confirmed.
+- [ ] 21.12. People cut steps P-4 to P-12 · The remaining steps of the people split.
+- [ ] 21.12. People data-only replacement leaves the standalone people list empty · Under investigation. (bug)
+- [ ] 21.12. People detail shows only the example id (P-F2) · The single-record view uses a fixed example scope; it must take the scope from the list selection, and without a selection show "me" or a hint.
+- [ ] 21.12. People fill built, review owed · Grid fill for the manager template and removal of the kernel drafts are built; create, change and delete are not yet run; blockers: split frame not drawn, fill check rejects kind fill; needs a full review. (started)
+- [ ] 21.12. People frontends P-F1 to P-F3 drafts · Drafts for the people list, single view and editor (format 4, not checked); the layout check and profile shapes, merges and groups are still to be decided. (started)
+- [ ] 21.12. People picture: no visible add or edit button, three selection marks, heavy divider · Fix the three visual faults.
+- [ ] 21.12. Person kind migration test only · No database migration; test that an old database visibly refuses a write when a new kind is first used.
+- [ ] 21.12. Person module floor 0.6.1 · Move the person floor from 0.5.0 to 0.6.1 with the registry confirmed; CI is green, not landed. (started)
+- [ ] 21.12. Person service_program lookup not reviewed · Package 3 is built and needs a security review; the same gap exists in the planning client find_service_program; one shared lookup in fs-rpc is wanted. (started)
+- [ ] 21.12. Person blocker RF-19: parts and served forms (OM-4c-2, OM-4c-3) · Person commands are objects already; the served forms in forms.rs and pages.rs remain; built locally, lands with 0.6.0. (started)
+- [ ] 21.12. Text field grows one pixel after Ctrl or Shift plus Enter in the name field · The font grows one pixel; cause not reproduced; lead 1: the input size comes from two sources and should be set once via the text token; lead 2 (IME preedit on KDE Wayland) is parked; low priority.
+- [ ] 21.12. Weather preference on a person profile · A preference record (likes or dislikes plus a condition spec and a note) on the person profile; built after the condition kinds.
